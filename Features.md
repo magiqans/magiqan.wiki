@@ -44,13 +44,25 @@ await runner.run(); // run tests
 reporter.generate();
 ```
 
-# 4. Pub/sub model for runner
+# 4. Pub/sub model
+
+All events described here(insert link)
+
+Custom events are also supportable
+
 ``` ts
 import {Event, events} from '@magiqan/events';
 
 events.subscribe('runnerInit', (payload) => {
 // do some with event data
 })
+
+events.subscribe('my event', (payload) => {
+  console.log(payload); // prints: {custom: 'payload'}
+})
+
+events.emit(new Event('my event', {custom: 'payload'}));
+
 ```
 
 # 5. Metadata Provider
