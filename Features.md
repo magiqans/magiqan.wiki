@@ -1,8 +1,7 @@
 # 1. Custom runner
 
 ``` ts
-import {RunnerLike} from '@magiqan/types'
-import {Runner} from '@magiqan/runner';
+import { Runner, RunnerLike } from '@magiqan/runner';
 
 class MyOwnRunner implements RunnerLike{
  async run(){
