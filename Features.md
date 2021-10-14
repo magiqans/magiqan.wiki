@@ -11,8 +11,7 @@ class MyOwnRunner implements RunnerLike{
   // other implementation
 }
 
-const myRunnerCtor = Runner.override(MyOwnRunner);
-const myRunner = new myRunnerCtor();
+const myRunner = new Runner.override(MyOwnRunner, /** MyOwnRunner constructor args */[]);
 
 await myRunner.run(); // prints: custom runner
 ```
