@@ -155,3 +155,39 @@ class A extends Test {
 
 ```
 
+# 7. Reporter extensible
+// custom_reporter.ts
+import {Reporter} from '@magiqan/reporter'
+
+class MyReporter extends Reporter {}
+
+// or
+
+// file_reporter.ts
+import {FileReporter} from '@magiqan/reporter'
+
+class XmlReporter extends FileReporter {
+  constructor(myFile){
+    super(/** file path */, myFile);
+  }
+  onFileResult(result){
+    this.stream.write(tansformResultToXML(result));
+  }
+}
+
+tansformResultToXML(result){
+// define transformation
+}
+
+// or HTTP reporter
+
+import {HTTPReporter} from '@magiqan/reporter'
+
+class XmlReporter extends HTTPReporter {
+  constructor(myFile){
+    super(/** file path */, myFile);
+  }
+  async onFileResult(result){
+    await this.http.post('/result', JSON.stringify(result))
+  }
+}
