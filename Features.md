@@ -28,3 +28,26 @@ class MyTestClass{
   }
 }
 ```
+
+3. Independent reporters
+``` ts
+import { Runner } from '@magiqan/runner';
+import { JSONReporter } from '@magiqan/reporter';
+
+const runner = new Runner(__dirname);
+const reporter = new JSONReporter('./out.json');
+runner.addFile('./testFile.ts');
+
+await runner.run(); // run tests
+
+reporter.generate();
+```
+
+4. Pub/sub model for runner
+``` ts
+import {Event, events} from '@magiqan/events';
+
+events.subscribe('runnerInit', (payload) => {
+// do some with event data
+})
+```
