@@ -1,4 +1,5 @@
-1. Custom runner
+# 1. Custom runner
+
 ``` ts
 import {RunnerLike} from '@magiqan/types'
 import {Runner} from '@magiqan/runner';
@@ -16,7 +17,7 @@ const myRunner = new myRunnerCtor();
 await myRunner.run(); // prints: custom runner
 ```
 
-2. Decorators support (aka Java, C#)
+# 2. Decorators support (aka Java, C#)
 ``` ts
 import assert from 'assert'
 
@@ -29,7 +30,7 @@ class MyTestClass{
 }
 ```
 
-3. Independent reporters
+# 3. Independent reporters
 ``` ts
 import { Runner } from '@magiqan/runner';
 import { JSONReporter } from '@magiqan/reporter';
@@ -43,7 +44,7 @@ await runner.run(); // run tests
 reporter.generate();
 ```
 
-4. Pub/sub model for runner
+# 4. Pub/sub model for runner
 ``` ts
 import {Event, events} from '@magiqan/events';
 
