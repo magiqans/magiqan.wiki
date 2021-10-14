@@ -156,6 +156,7 @@ class A extends Test {
 ```
 
 # 7. Reporter extensible
+``` ts
 // custom_reporter.ts
 import {Reporter} from '@magiqan/reporter'
 
@@ -191,3 +192,4 @@ class XmlReporter extends HTTPReporter {
     await this.http.post('/result', JSON.stringify(result))
   }
 }
+```
